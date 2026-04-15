@@ -5,12 +5,13 @@ let timer = null;
 let warningTimer = null;
 let dangerTimer = null;
 
-const themeBtn = document.getElementById("theme-btn")
+const themeBtn = document.getElementById("theme-btn");
 const textArea = document.getElementById("text-area");
-const wordCount = document.getElementById("word-count")
-const vignette = document.getElementById("vignette")
-const failScreen = document.getElementById("fail-screen")
-const tryAgainBtn = document.getElementById("try-again-btn")
+const wordCount = document.getElementById("word-count");
+const vignette = document.getElementById("vignette");
+const failScreen = document.getElementById("fail-screen");
+const tryAgainBtn = document.getElementById("try-again-btn");
+const failWordCount = document.getElementById("fail-word-count");
 
 textArea.addEventListener("keydown", function(e) {
     // e.key is a single character for regular typing keys like "a", "5", "!"
@@ -40,6 +41,7 @@ textArea.addEventListener("keydown", function(e) {
 
         // Stage 3: Fail at 5 seconds
         timer = setTimeout(function() {
+            failWordCount.textContent = wordCount.textContent;
             failScreen.classList.add("visible");
             textArea.value = "";
             wordCount.textContent = "0 words";
@@ -77,4 +79,3 @@ themeBtn.addEventListener("click", function() {
     const current = html.getAttribute("data-theme");
     html.setAttribute("data-theme", current === "light" ? "dark" : "light");
 });
-
