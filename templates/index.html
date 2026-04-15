@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dangerous Writing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <div class="landing">
+        <h1>Dangerous Writing</h1>
+        <p>A writing app with one rule — <strong>don't stop typing.</strong><br>
+        If you pause for more than 5 seconds, everything you've written disappears.</p>
+        <a href="{{ url_for('write') }}" class="start-btn">Start Writing</a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Built with Python, Flask & JavaScript by <span>Ghaleb Khadra</span> &middot; {{ current_year }}</p>
+    </footer>
 
 </body>
 </html>
